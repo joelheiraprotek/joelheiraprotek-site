@@ -1,0 +1,19 @@
+name: unzip
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o site-completo.zip
+          rm -rf __MACOSX .DS_Store
+          ls -R
+          rm site-completo.zip .github/workflows/unzip.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Publicar site [skip ci]"
+          git push
